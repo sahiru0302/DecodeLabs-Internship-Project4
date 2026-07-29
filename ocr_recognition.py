@@ -5,7 +5,7 @@ import numpy as np
 import pytesseract
 import base64
 
-# Windows වල Tesseract install වෙලා තියෙන තැන
+
 pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
 
 CONFIDENCE_THRESHOLD = 80   # pytesseract reports confidence as 0-100, not 0-1
@@ -13,7 +13,7 @@ PSM_MODE = 6                # 6 = "single uniform block of text"
 
 
 # ---------------------------------------------------------------------------
-# Helper Function: OpenCV Image එක Base64 Web Format එකට හැරවීම
+# Helper Function: 
 # ---------------------------------------------------------------------------
 def bgr_to_base64_png(img):
     _, buffer = cv2.imencode('.png', img)
@@ -129,7 +129,7 @@ def draw_annotations(original_image, kept_words, dropped_words):
 
 
 # ---------------------------------------------------------------------------
-# MAIN WEB FUNCTION: app.py එකට සන්නිවේදනය කරන කොටස
+# MAIN WEB FUNCTION:
 # ---------------------------------------------------------------------------
 def process_image_ocr(bgr_image):
     """
@@ -171,7 +171,7 @@ def process_image_ocr(bgr_image):
 
 
 # ---------------------------------------------------------------------------
-# CLI PIPELINE (Terminal එකෙන් වෙනම රන් කරන්න ඕන වුණොත්)
+# CLI PIPELINE 
 # ---------------------------------------------------------------------------
 def main():
     image_path = sys.argv[1] if len(sys.argv) > 1 else None
