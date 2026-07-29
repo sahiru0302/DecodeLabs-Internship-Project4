@@ -44,7 +44,7 @@ def load_network():
     if not prototxt or not model:
         return None
 
-    # OpenCV 4.x සහ OpenCV 5.x දෙකටම හරියන විදිහට Model එක Load කිරීම
+    
     if hasattr(cv2.dnn, 'readNetFromCaffe'):
         NET_CACHE = cv2.dnn.readNetFromCaffe(prototxt, model)
     else:
@@ -115,7 +115,6 @@ def postprocess_and_draw(image, detections, confidence_threshold=CONFIDENCE_THRE
     return output, kept, dropped
 
 # ---------------------------------------------------------------------------
-# MAIN WEB FUNCTION: app.py එකෙන් Call කරන එකම Function එක
 # ---------------------------------------------------------------------------
 def process_image_detection(image):
     net = load_network()
